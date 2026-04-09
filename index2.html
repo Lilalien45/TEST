@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fetch Viewer</title>
+
+<!-- Load Eruda BEFORE anything else -->
+<script src="//cdn.jsdelivr.net/npm/eruda"></script>
+<script>
+eruda.init();
+</script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+#urlBox{
+width:65%;
+padding:6px;
+}
+
+#methodBox{
+padding:6px;
+}
+
+button{
+padding:6px;
+}
+
+#frame{
+width:100%;
+height:500px;
+border:2px solid #00ffaa;
+background:white;
+margin-top:15px;
+}
+
+#info{
+background:#1b1b1b;
+padding:10px;
+margin-top:10px;
+white-space:pre-wrap;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<input type="text" id="urlBox" placeholder="Enter URL">
+
+<select id="methodBox">
+<option value="GET">GET</option>
+<option value="POST">POST</option>
+<option value="HEAD">HEAD</option>
+<option value="OPTIONS">OPTIONS</option>
+</select>
+
+<button onclick="loadSite()">Fetch</button>
+
+<div id="info">Status: waiting</div>
+
+<iframe id="frame"></iframe>
+
+<script>
+
+async function loadSite(){
+
+const url=document.getElementById("urlBox").value;
+const method=document.getElementById("methodBox").value;
+
+try{
+
+const response=await fetch(url,{
+method:method,
+headers:{
+"Content-Type":"text/plain"
+}
+});
+
+const data=await response.text();
+
+/* status panel like first script */
+document.getElementById("info").textContent=
+"Status: "+response.status+
+"\nMethod: "+method+
+"\nURL: "+url+
+"\nHeaders: "+JSON.stringify([...response.headers]);
+
+/* frame viewer change */
+document.getElementById("frame").srcdoc=data;
+
+}
+catch(error){
+
+document.getElementById("info").textContent=
+"Error: "+error;
+
+document.getElementById("frame").srcdoc=
+"<h2>Request Failed</h2><pre>"+error+"</pre>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

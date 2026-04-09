@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fetch Loader</title>
+
+    <!-- Load Eruda first -->
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>
+        eruda.init();
+    </script>
+
+</head>
+
+<body>
+
+<input type="text" id="urlBox" placeholder="Enter URL">
+<select id="methodBox">
+    <option value="GET">GET</option>
+    <option value="POST">POST</option>
+    <option value="HEAD">HEAD</option>
+    <option value="OPTIONS">OPTIONS</option>
+</select>
+
+<button onclick="loadSite()">Fetch Site</button>
+
+<pre id="output"></pre>
+
+<script>
+async function loadSite(){
+
+    const url = document.getElementById("urlBox").value;
+    const method = document.getElementById("methodBox").value;
+
+    try{
+
+        const response = await fetch(url,{
+            method: method,
+            headers:{
+                "Content-Type":"text/plain"
+            }
+        });
+
+        const text = await response.text();
+
+        document.getElementById("output").textContent =
+            "Status: " + response.status + "\n\n" + text;
+
+    }
+    catch(error){
+
+        document.getElementById("output").textContent =
+            "Error: " + error;
+
+    }
+
+}
+</script>
+
+</body>
+</html>
